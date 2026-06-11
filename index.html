@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ankit Soni | Sales Executive Portfolio</title>
+<meta name="theme-color" content="#14122a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="dark"]{
+  --bg:#14122a;
+  --surface:#1c1a38;
+  --card:#242248;
+  --accent:#7c6af7;
+  --accent2:#a78bfa;
+  --accent3:#34d399;
+  --accent4:#fbbf24;
+  --text:#f4f2ff;
+  --text2:#c8c4e8;
+  --muted:#b6afd9;
+  --border:rgba(124,106,247,.18);
+  --glow:rgba(124,106,247,.25);
+  --shadow:0 10px 30px rgba(5,4,18,.35);
+}
+[data-theme="light"]{
+  --bg:#fdfcff;
+  --surface:#ffffff;
+  --card:#f4f2ff;
+  --accent:#4c3ad0;
+  --accent2:#6d50f0;
+  --accent3:#059669;
+  --accent4:#d97706;
+  --text:#0e0c24;
+  --text2:#2c2850;
+  --muted:#6058a0;
+  --border:rgba(76,58,208,.15);
+  --glow:rgba(76,58,208,.18);
+  --shadow:0 10px 30px rgba(53,34,136,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;}
+body{margin:0;font-family:"Inter",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+body.loaded{overflow:auto;}
+a{text-decoration:none;color:inherit;}
+button{font:inherit;}
+img{display:block;max-width:100%;}
+section{scroll-snap-align:start;position:relative;}
+.container{width:min(1200px,calc(100% - 32px));margin:0 auto;}
+.mono{font-family:"DM Mono",monospace;}
+.progress-wrap{position:fixed;left:0;top:0;width:100%;height:4px;z-index:9998;background:rgba(255,255,255,.04);}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));box-shadow:0 0 24px var(--glow);}
+.page-loader{position:fixed;inset:0;z-index:10000;background:radial-gradient(circle at center,rgba(124,106,247,.22),transparent 30%),var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s;}
+.page-loader.hide{opacity:0;visibility:hidden;}
+.loader-core{display:grid;gap:18px;justify-items:center;}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.22) 15%,var(--accent) 42%,rgba(124,106,247,.08) 72%,transparent 73%);animation:orbPulse 2.5s ease-in-out infinite;}
+.loader-text{font-family:"DM Mono",monospace;letter-spacing:.08em;color:var(--text2);}
+.loader-bar{width:min(320px,70vw);height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;}
+.loader-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));animation:loadFill 2.5s linear forwards;}
+@keyframes loadFill{to{width:100%;}}
+@keyframes orbPulse{0%,100%{transform:scale(.82);}50%{transform:scale(1.16);}}
+.cursor{position:fixed;left:0;top:0;width:18px;height:18px;border:2px solid var(--accent2);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;box-shadow:0 0 18px var(--glow);}
+.cursor::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent3);}
+.nav{position:fixed;left:0;right:0;top:0;z-index:900;transition:.35s;}
+.nav-inner{width:min(1240px,calc(100% - 24px));margin:14px auto;padding:12px 18px;border:1px solid var(--border);border-radius:22px;background:rgba(28,26,56,.56);backdrop-filter:blur(14px);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;}
+.nav.scrolled .nav-inner{padding:10px 18px;background:rgba(28,26,56,.92);box-shadow:var(--shadow);}
+[data-theme="light"] .nav-inner{background:rgba(255,255,255,.82);}
+.brand{display:flex;flex-direction:column;line-height:1.1;}
+.brand .top{font-weight:800;}
+.brand .sub{font-size:.72rem;color:var(--muted);}
+.nav-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.nav-links a{color:var(--text);font-size:.95rem;position:relative;font-weight:700;text-shadow:0 1px 0 rgba(0,0,0,.08);}
+[data-theme="light"] .nav-links a{color:var(--text);}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent3));transition:.3s;}
+.nav-links a:hover{color:var(--accent3);}
+.nav-links a:hover::after{width:100%;}
+.nav-actions{display:flex;gap:10px;align-items:center;}
+.icon-btn,.cta,.outline-btn,.social-circle,.float-btn,.contact-btn,.book-btn{position:relative;overflow:hidden;}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);display:grid;place-items:center;}
+.cta,.outline-btn,.contact-btn,.book-btn{padding:13px 18px;border-radius:999px;border:1px solid var(--border);display:inline-flex;align-items:center;gap:10px;}
+.cta,.book-btn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;box-shadow:0 0 24px var(--glow);}
+.outline-btn,.contact-btn{background:transparent;color:var(--text);}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:ripple .7s linear;background:rgba(255,255,255,.35);pointer-events:none;}
+@keyframes ripple{to{transform:scale(4);opacity:0;}}
+.hero{min-height:100vh;padding:110px 0 30px;display:flex;align-items:center;background:radial-gradient(circle at 20% 20%, rgba(124,106,247,.26), transparent 26%),radial-gradient(circle at 75% 25%, rgba(167,139,250,.26), transparent 24%),radial-gradient(circle at 50% 80%, rgba(52,211,153,.16), transparent 24%),linear-gradient(135deg,#171432 0%,#14122a 45%,#1c1a38 100%);background-size:140% 140%;animation:morphBg 15s ease-in-out infinite;overflow:hidden;}
+@keyframes morphBg{0%,100%{background-position:0% 50%,100% 0%,50% 100%,0 0;}50%{background-position:100% 50%,0% 100%,50% 0%,0 0;}}
+#particleCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.75;}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;}
+.parallax-layer{will-change:transform;}
+.hero-copy{display:grid;gap:18px;}
+.tag{display:inline-flex;width:max-content;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--accent3);font-size:.86rem;}
+.hero h1{margin:0;font-size:clamp(2.2rem,5vw,4.8rem);line-height:.98;font-weight:800;letter-spacing:-.04em;}
+.hero h1 .letter{display:inline-block;opacity:0;transform:translateY(38px);animation:letterUp .7s forwards;animation-delay:calc(var(--i) * .04s);}
+@keyframes letterUp{to{opacity:1;transform:translateY(0);}}
+.gradient-flow{background:linear-gradient(90deg,var(--text),var(--accent2),var(--accent3),var(--text));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;}
+@keyframes flow{to{background-position:200% center;}}
+.typing{min-height:30px;color:var(--accent4);font-weight:700;}
+.hero p{margin:0;color:var(--text2);max-width:62ch;}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;}
+.micro-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.micro-stat{padding:14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--border);}
+.micro-stat b{display:block;font-size:1.2rem;}
+.hero-side{display:grid;justify-items:center;gap:18px;position:relative;}
+.availability-badge{position:absolute;top:22px;right:22px;z-index:5;background:rgba(52,211,153,.14);color:#d1fae5;border:1px solid rgba(52,211,153,.4);padding:10px 14px;border-radius:999px;backdrop-filter:blur(8px);}
+.photo-flip-card{width:260px;height:400px;perspective:1000px;cursor:pointer;position:relative;}
+.photo-flip-card.flipped .photo-flip-inner,.photo-flip-card:hover .photo-flip-inner{transform:rotateY(180deg);}
+.photo-flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1);}
+.photo-front,.photo-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;overflow:hidden;}
+.photo-front{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));padding:2px;}
+.photo-front-inner{position:relative;height:100%;border-radius:14px;overflow:hidden;background:#120f28;}
+.photo-front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity 1s ease;}
+.photo-front img.active{opacity:1;}
+.photo-back{transform:rotateY(180deg);background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;color:white;}
+.orbit-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent4);box-shadow:0 0 20px rgba(251,191,36,.55);pointer-events:none;}
+.orbit1{animation:orbit1 7s linear infinite;}
+.orbit2{animation:orbit2 9s linear infinite;}
+.orbit3{animation:orbit3 11s linear infinite;}
+@keyframes orbit1{from{transform:rotate(0) translateX(150px) rotate(0);}to{transform:rotate(360deg) translateX(150px) rotate(-360deg);}}
+@keyframes orbit2{from{transform:rotate(0) translateX(135px) rotate(0);}to{transform:rotate(-360deg) translateX(135px) rotate(360deg);}}
+@keyframes orbit3{from{transform:rotate(0) translateX(125px) rotate(0);}to{transform:rotate(360deg) translateX(125px) rotate(-360deg);}}
+.quick-links{display:grid;gap:10px;width:100%;}
+.quick-links a{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);}
+.open-badge{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.26);}
+.hero-strip{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(100%,560px);}
+.strip-thumb{border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--card);transform:rotate(-2deg);}
+.strip-thumb:nth-child(even){transform:rotate(2deg);}
+.strip-thumb img{width:100%;height:92px;object-fit:cover;}
+.strip-thumb button{all:unset;display:block;cursor:pointer;}
+.float-shape{position:absolute;border-radius:50%;filter:blur(2px);opacity:.25;animation:floaty 9s ease-in-out infinite;}
+.shape1{width:80px;height:80px;background:var(--accent);top:10%;left:8%;}
+.shape2{width:54px;height:54px;background:var(--accent3);right:11%;top:14%;animation-delay:-2s;}
+.shape3{width:100px;height:100px;background:var(--accent2);bottom:18%;right:6%;animation-delay:-4s;}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-22px) rotate(12deg);}}
+.section-pad{padding:90px 0;}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:28px;}
+.section-head h2{margin:0;font-size:clamp(1.8rem,3.5vw,3rem);}
+.section-head p{margin:8px 0 0;color:var(--text2);max-width:62ch;}
+.glass,.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid var(--border);box-shadow:var(--shadow);backdrop-filter:blur(8px);}
+.card{border-radius:24px;padding:22px;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;}
+.stagger-grid > *{opacity:0;transform:translateY(30px);}
+.stagger-grid.in > *{animation:staggerIn .65s forwards;animation-delay:calc(var(--d) * .12s);}
+@keyframes staggerIn{to{opacity:1;transform:none;}}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;}
+.story{padding:30px;border-radius:28px;}
+.story p{color:var(--text2);line-height:1.82;}
+.story p:first-of-type::first-letter{font-size:3rem;float:left;line-height:.9;padding-right:8px;font-weight:800;color:var(--accent3);}
+.info-cards{display:grid;gap:16px;}
+.info-card{border-radius:22px;padding:22px;}
+.slide-left{opacity:0;transform:translateX(-36px);}
+.slide-right{opacity:0;transform:translateX(36px);}
+.slide-left.in,.slide-right.in{opacity:1;transform:none;transition:.8s ease;}
+.stats-bar{padding:34px 0;background:linear-gradient(90deg,#181532,#27225a,#181532);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.stat-tile{padding:26px 20px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);text-align:center;}
+.stat-tile .count{font-size:clamp(2rem,4vw,3rem);font-weight:800;}
+.stat-tile .label{color:var(--text2);}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.skill-card{position:relative;height:320px;perspective:1000px;}
+.skill-inner{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s;}
+.skill-card:hover .skill-inner{transform:rotateY(180deg);}
+.skill-face,.skill-back{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;padding:22px;}
+.skill-face{background:var(--surface);border:1px solid var(--border);}
+.skill-back{transform:rotateY(180deg);background:linear-gradient(135deg,var(--accent),var(--accent3));color:white;}
+.group-title{font-weight:800;margin-bottom:18px;}
+.skill-item{margin-bottom:16px;}
+.skill-meta{display:flex;justify-content:space-between;margin-bottom:8px;}
+.skill-bar{height:12px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;position:relative;}
+.skill-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));position:relative;box-shadow:0 0 18px var(--glow);}
+.skill-fill::after{content:"";position:absolute;right:0;top:0;width:24px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9));filter:blur(2px);animation:shimmer 2.2s linear infinite;}
+@keyframes shimmer{from{transform:translateX(-40px);}to{transform:translateX(40px);}}
+.timeline{display:grid;gap:22px;position:relative;}
+.timeline::before{content:"";position:absolute;left:calc(50% - 2px);top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),var(--accent3));border-radius:999px;}
+.timeline-item{width:calc(50% - 28px);position:relative;}
+.timeline-item:nth-child(odd){justify-self:start;}
+.timeline-item:nth-child(even){justify-self:end;}
+.timeline-card{border-radius:24px;padding:22px;}
+.timeline-dot{position:absolute;top:28px;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent3));box-shadow:0 0 20px var(--glow);}
+.timeline-item:nth-child(odd) .timeline-dot{right:-37px;}
+.timeline-item:nth-child(even) .timeline-dot{left:-37px;}
+.year-badge,.status-badge,.cert-badge,.tag-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-size:.84rem;border:1px solid var(--border);background:rgba(255,255,255,.05);}
+.timeline-item:nth-child(odd){opacity:0;transform:translateX(-44px);}
+.timeline-item:nth-child(even){opacity:0;transform:translateX(44px);}
+.timeline-item.in{opacity:1;transform:none;transition:.8s ease;}
+.services-grid,.projects-grid,.cert-grid,.testimonials-grid,.achievement-grid,.videos-top,.videos-bottom,.contact-grid,.footer-grid{display:grid;gap:18px;}
+.services-grid{grid-template-columns:repeat(3,1fr);}
+.service-card{height:290px;perspective:1000px;}
+.service-inner{position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s;}
+.service-card:hover .service-inner{transform:rotateY(180deg);}
+.service-front,.service-back{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;padding:24px;}
+.service-front{background:var(--card);border:1px solid var(--border);}
+.service-back{transform:rotateY(180deg);background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));color:white;}
+.service-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.08);margin-bottom:18px;}
+.projects-grid{grid-template-columns:repeat(3,1fr);}
+.flip-card{height:320px;perspective:1000px;}
+.flip-inner{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s;}
+.flip-card:hover .flip-inner{transform:rotateY(180deg);}
+.flip-front,.flip-back{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;overflow:hidden;}
+.flip-front{background:var(--card);border:1px solid var(--border);}
+.flip-front img{width:100%;height:56%;object-fit:cover;}
+.flip-front .pad,.flip-back .pad{padding:20px;}
+.flip-back{transform:rotateY(180deg);background:linear-gradient(135deg,var(--accent2),var(--accent3));color:white;}
+.videos-top{grid-template-columns:repeat(2,1fr);}
+.videos-bottom{grid-template-columns:repeat(3,1fr);}
+.video-card{border-radius:24px;overflow:hidden;border:1px solid var(--border);background:var(--card);}
+.video-frame{position:relative;padding-top:56.25%;background:linear-gradient(135deg,#120f28,#2b2562);}
+.video-frame iframe,.video-frame .video-placeholder{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.video-placeholder{display:grid;place-items:center;color:white;}
+.play-btn{width:84px;height:60px;border-radius:20px;background:#ff0033;display:grid;place-items:center;box-shadow:0 10px 30px rgba(255,0,51,.35);}
+.cert-grid{grid-template-columns:repeat(4,1fr);}
+.cert-card{border-radius:24px;padding:22px;display:grid;gap:12px;}
+.refs-wrap{position:relative;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent);}
+.marquee-row{display:flex;gap:16px;white-space:nowrap;will-change:transform;}
+.marquee-row.track1{animation:marqueeLeft 28s linear infinite;}
+.marquee-row.track2{animation:marqueeRight 28s linear infinite;}
+.refs-wrap:hover .marquee-row{animation-play-state:paused;}
+@keyframes marqueeLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes marqueeRight{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+.ref-card{min-width:280px;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--border);}
+.testimonials-grid{grid-template-columns:repeat(3,1fr);}
+.quote-card{border-radius:24px;padding:24px;}
+.quote-mark{font-size:3rem;line-height:1;color:var(--accent2);}
+.achievement-grid{grid-template-columns:repeat(4,1fr);}
+.ach-card{border-radius:24px;padding:22px;text-align:center;}
+.ach-icon{width:56px;height:56px;border-radius:18px;margin:0 auto 14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent3));color:white;}
+.contact-grid{grid-template-columns:1fr 1fr;}
+.contact-panel,.contact-form{border-radius:28px;padding:28px;}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.field{display:grid;gap:8px;margin-bottom:14px;}
+.field input,.field textarea{width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);}
+footer{position:relative;padding:0 0 110px;}
+.footer-wave{display:block;width:100%;height:90px;}
+.footer-inner{background:linear-gradient(180deg,rgba(124,106,247,.08),transparent 40%),var(--surface);padding:40px 0 0;}
+.footer-grid{grid-template-columns:1.2fr .8fr .9fr;}
+.socials{display:flex;gap:12px;flex-wrap:wrap;}
+.social-circle{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:grid;place-items:center;}
+.social-circle svg{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:1.9;}
+.social-circle:hover{transform:translateY(-2px);border-color:var(--accent);}
+.social-circle:hover svg{stroke:var(--accent);}
+.float-btn svg{width:24px;height:24px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.float-btn.whatsapp svg{fill:white;stroke:none;}
+.float-btn.call svg{stroke:white;}
+.float-btn.email svg{fill:white;stroke:none;}
+.floating-actions{position:fixed;right:22px;bottom:22px;z-index:950;display:flex;flex-direction:column;gap:12px;}
+.float-btn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border);box-shadow:var(--shadow);}
+.float-btn.whatsapp{background:#14b86a;animation:pulseWa 3s infinite;}
+.float-btn.call{background:var(--accent4);}
+.float-btn.email{background:var(--accent);}
+@keyframes pulseWa{0%,100%{box-shadow:0 0 0 0 rgba(20,184,106,.45);}70%{box-shadow:0 0 0 18px rgba(20,184,106,0);}}
+.mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:960;background:rgba(28,26,56,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:10px 12px calc(10px + env(safe-area-inset-bottom));grid-template-columns:repeat(3,1fr);gap:10px;}
+.mobile-bar a{padding:12px 10px;border-radius:16px;text-align:center;background:var(--card);border:1px solid var(--border);font-weight:700;}
+.reveal-fade{opacity:0;transform:translateY(40px);}
+.reveal-zoom{opacity:0;transform:scale(.94);}
+.reveal-rotate{opacity:0;transform:rotate(-2deg) translateY(30px);}
+.reveal-fade.in,.reveal-zoom.in,.reveal-rotate.in{opacity:1;transform:none;transition:.8s ease;}
+.out{opacity:.35;transform:translateY(16px) scale(.985);transition:.45s ease;}
+.lightbox{position:fixed;inset:0;background:rgba(7,6,18,.86);display:none;place-items:center;z-index:1200;padding:24px;}
+.lightbox.open{display:grid;}
+.lightbox img{max-width:min(92vw,1100px);max-height:84vh;border-radius:24px;border:1px solid var(--border);}
+.close-lightbox{position:absolute;top:22px;right:22px;}
+@media (max-width:1080px){
+  .hero-grid,.about-grid,.contact-grid,.footer-grid{grid-template-columns:1fr;}
+  .hero-side{order:-1;}
+  .stats-grid,.achievement-grid,.cert-grid,.projects-grid,.services-grid,.testimonials-grid{grid-template-columns:repeat(2,1fr);}
+  .skills-grid{grid-template-columns:1fr;}
+  .videos-bottom{grid-template-columns:repeat(2,1fr);}
+  .timeline::before{left:14px;}
+  .timeline-item{width:calc(100% - 36px);justify-self:end;}
+  .timeline-dot{left:-28px!important;right:auto!important;}
+}
+@media (max-width:760px){
+  body{cursor:auto;}
+  .cursor{display:none;}
+  .nav-links{display:none;}
+  .nav-inner{grid-template-columns:auto auto auto;}
+  .hamburger{display:grid;}
+  .stats-grid,.achievement-grid,.cert-grid,.projects-grid,.services-grid,.testimonials-grid,.micro-stats,.videos-top,.videos-bottom,.hero-strip{grid-template-columns:1fr;}
+  .floating-actions{display:none;}
+  .mobile-bar{display:grid;}
+  .hero{padding-top:92px;}
+  .hero-grid{gap:18px;}
+  .photo-flip-card{width:min(260px,100%);}
+  .section-pad{padding:70px 0;}
+}
+.hamburger{display:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--border);background:var(--card);place-items:center;}
+.mobile-menu{display:none;position:absolute;left:12px;right:12px;top:78px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px;}
+.mobile-menu.open{display:grid;}
+.mobile-menu a{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.06);}
+</style>
+</head>
+<body data-theme="dark">
+<div class="page-loader" id="pageLoader">
+  <div class="loader-core">
+    <div class="orb"></div>
+    <div class="loader-text">Loading Portfolio...</div>
+    <div class="loader-bar">
+      <div class="loader-fill"></div>
+    </div>
+  </div>
+</div>
+<div class="cursor" id="cursor"></div>
+<div class="progress-wrap">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="top">Ankit Soni</div>
+      <div class="sub">Sales Executive | Lucknow, UP</div>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn magnetic" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <a class="cta magnetic" href="#contact">Book a Session</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<section class="hero" id="hero">
+  <canvas id="particleCanvas"></canvas>
+  <div class="float-shape shape1 parallax-layer" data-depth="0.3"></div>
+  <div class="float-shape shape2 parallax-layer" data-depth="0.6"></div>
+  <div class="float-shape shape3 parallax-layer" data-depth="1"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy parallax-layer" data-depth="0.3">
+      <div class="tag mono">SALES EXECUTIVE • BUSINESS DEVELOPMENT • CLIENT RELATIONSHIPS</div>
+      <h1 id="heroTitle" class="gradient-flow"></h1>
+      <div class="typing mono"><span id="typingText"></span></div>
+      <p>Customer-oriented sales professional with more than 7 years of Sales & Marketing experience, focused on distributor development, brand promotion, and client service.</p>
+      <p>Experienced in market expansion, counter sales growth, site conversion, daily reporting, and building long-term business relationships.</p>
+      <div class="hero-buttons">
+        <a class="cta magnetic" href="#projects">View My Experience</a>
+        <a class="outline-btn magnetic" download href="Ankit_SE7_YOE_Resume.pdf_20260610_203030_0000.pdf">Download Resume</a>
+      </div>
+      <div class="micro-stats stagger-grid reveal-zoom">
+        <div class="micro-stat magnetic" style="--d:0"><b>7+</b><span class="mono">Years Experience</span></div>
+        <div class="micro-stat magnetic" style="--d:1"><b>4</b><span class="mono">Companies</span></div>
+        <div class="micro-stat magnetic" style="--d:2"><b>2</b><span class="mono">Languages</span></div>
+        <div class="micro-stat magnetic" style="--d:3"><b>1</b><span class="mono">Professional Goal</span></div>
+      </div>
+    </div>
+    <div class="hero-side parallax-layer" data-depth="0.6">
+      <div class="availability-badge mono">Available for Sales Roles</div>
+      <div class="photo-flip-card magnetic tilt-card" id="flipCard">
+        <div class="orbit-dot orbit1"></div>
+        <div class="orbit-dot orbit2"></div>
+        <div class="orbit-dot orbit3"></div>
+        <div class="photo-flip-inner">
+          <div class="photo-front">
+            <div class="photo-front-inner">
+              <img class="portrait-slide active" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80" alt="Ankit portrait 1">
+              <img class="portrait-slide" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80" alt="Ankit portrait 2">
+              <img class="portrait-slide" src="https://images.unsplash.com/photo-1500048993953-d23a436266cf?auto=format&fit=crop&w=900&q=80" alt="Ankit portrait 3">
+            </div>
+          </div>
+          <div class="photo-back">
+            <h3 style="margin:0">Ankit Soni</h3>
+            <div>Sales Executive</div>
+            <div class="mono">ankitsoni.1991feb@gmail.com</div>
+            <div class="mono">+91-9670950290</div>
+            <div class="open-badge mono">Open to Work</div>
+            <div class="quick-links">
+              <a target="_blank" href="https://wa.me/919670950290">WhatsApp</a>
+              <a href="tel:+919670950290">Call</a>
+              <a href="mailto:ankitsoni.1991feb@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-strip">
+        <div class="strip-thumb magnetic tilt-card">
+          <button class="lightbox-trigger" data-img="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="Sales field work 1">
+          </button>
+        </div>
+        <div class="strip-thumb magnetic tilt-card">
+          <button class="lightbox-trigger" data-img="https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=1200&q=80">
+            <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=800&q=80" alt="Sales field work 2">
+          </button>
+        </div>
+        <div class="strip-thumb magnetic tilt-card">
+          <button class="lightbox-trigger" data-img="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80" alt="Sales field work 3">
+          </button>
+        </div>
+        <div class="strip-thumb magnetic tilt-card">
+          <button class="lightbox-trigger" data-img="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Sales field work 4">
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="about" class="section-pad">
+  <div class="container about-grid">
+    <div class="story glass slide-left">
+      <div class="section-head" style="margin-bottom:16px;display:block">
+        <h2 class="gradient-flow">About Ankit Soni</h2>
+      </div>
+      <p>Ankit Soni is a sales executive based in Lucknow, Uttar Pradesh, with over 7 years of experience in sales and marketing. He has worked across plywood, veneer, furnishing, and industrial sales environments where relationship building, distributor development, and customer service matter every day.</p>
+      <p>He brings hands-on experience in developing new distributors and dealers, increasing sales from existing counters, generating leads from architects, OEMs, contractors, and end users, and promoting brands in competitive market conditions. His approach is practical, customer-focused, and driven by consistent field execution.</p>
+      <p>He is comfortable working in English and Hindi, and his professional strength lies in communication, negotiation, teamwork, leadership, multi-tasking, and decision making. He is seeking opportunities where his sales experience can contribute to growth, customer satisfaction, and market expansion.</p>
+    </div>
+    <div class="info-cards slide-right">
+      <div class="info-card glass card magnetic tilt-card">
+        <h3>Quick Info</h3>
+        <p><strong>Name:</strong> Ankit Soni</p>
+        <p><strong>Location:</strong> Lucknow, Uttar Pradesh, India</p>
+        <p><strong>Email:</strong> ankitsoni.1991feb@gmail.com</p>
+        <p><strong>Phone:</strong> +91-9670950290</p>
+      </div>
+      <div class="info-card glass card magnetic tilt-card">
+        <h3>Key Strengths</h3>
+        <p>Skilled negotiator, communication, multi-tasking, decision making, teamwork, leadership, customer orientation.</p>
+      </div>
+      <div class="info-card glass card magnetic tilt-card">
+        <h3>Tools & Knowledge</h3>
+        <p>MS Office, merchandising familiarity, basic Photoshop knowledge, reporting, market observation, and sales process support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="stats-bar reveal-zoom" id="stats">
+  <div class="container stats-grid stagger-grid">
+    <div class="stat-tile magnetic tilt-card" style="--d:0"><div class="count counter" data-target="7">0</div><div class="label">Years Experience</div></div>
+    <div class="stat-tile magnetic tilt-card" style="--d:1"><div class="count counter" data-target="4">0</div><div class="label">Companies Worked</div></div>
+    <div class="stat-tile magnetic tilt-card" style="--d:2"><div class="count counter" data-target="3">0</div><div class="label">Core Markets Covered</div></div>
+    <div class="stat-tile magnetic tilt-card" style="--d:3"><div class="count counter" data-target="2">0</div><div class="label">Languages</div></div>
+  </div>
+</section>
+<section id="skills" class="section-pad reveal-fade">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--accent3)">SKILLS</div>
+        <h2 class="gradient-flow">Professional Strengths</h2>
+      </div>
+      <p>Presented as sales-centric skills aligned with Ankit’s actual resume.</p>
+    </div>
+    <div class="skills-grid stagger-grid">
+      <div class="skill-card magnetic tilt-card" style="--d:0">
+        <div class="skill-inner">
+          <div class="skill-face">
+            <div class="group-title">Sales Skills</div>
+            <div class="skill-item"><div class="skill-meta"><span>Negotiation</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" data-width="92%"></div></div></div>
+            <div class="skill-item"><div class="skill-meta"><span>Client Handling</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div></div>
+            <div class="skill-item"><div class="skill-meta"><span>Dealer Development</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88%"></div></div></div>
+            <div class="skill-item"><div class="skill-meta"><span>Counter Sales</span><span>86%</span></div><div class="skill-bar"><div class="skill-fill" data-width="86%"></div></div></div>
+          </div>
+          <div class="skill-back">
+            <h3>Why this matters</h3>
+            <p>These strengths support lead generation, distributor growth, and stronger customer relationships in the field.</p>
+          </div>
+        </div>
+      </div>
+      <div class="skill-card magnetic tilt-card" style="--d:1">
+        <div class="skill-inner">
+          <div class="skill-face">
+            <div class="group-title">Soft Skills</div>
+            <div class="skill-item"><div class="skill-meta"><span>Communication</span><span>94%</span></div><div class="skill-bar"><div class="skill-fill" data-width="94%"></div></div></div>
+            <div class="skill-item"><div class="skill-meta"><span>Team Work</span><span>91%</span></div><div class="skill-bar"><div class="skill-fill" data-width="91%"></div></div></div>
+            <div class="skill-item"><div class="skill-meta"><span>Leadership</span><span>84%</span></div><div class="skill-bar"><div class="skill-fill" data-width="84%"></div></div></div>
+            <div class="skill-item"><div class="skill-meta"><span>Decision Making</span><span>82%</span></div><div class="skill-bar"><div class="skill-fill" data-width="82%"></div></div></div>
+          </div>
+          <div class="skill-back">
+            <h3>Why this matters</h3>
+            <p>These help build trust with customers, internal teams, and channel partners.</p>
+          </div>
+        </div>
+      </div>
+      <div class="skill-card magnetic tilt-card" style="--d:2">
+        <div class="skill-inner">
+          <div class="skill-face">
+            <div class="group-title">Hard Skills</div>
+            <div class="skill-item"><div class="skill-meta"><span>MS Office</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div></div>
+            <div class="skill-item"><div class="skill-meta"><span>Reporting</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
+            <div class="skill-item"><div class="skill-meta"><span>Merchandising</span><span>76%</span></div><div class="skill-bar"><div class="skill-fill" data-width="76%"></div></div></div>
+            <div class="skill-item"><div class="skill-meta"><span>Photoshop Basics</span><span>58%</span></div><div class="skill-bar"><div class="skill-fill" data-width="58%"></div></div></div>
+          </div>
+          <div class="skill-back">
+            <h3>Why this matters</h3>
+            <p>These support daily operational work, presentation, and sales reporting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="education" class="section-pad" style="background:var(--surface)">
+  <div class="container reveal-rotate">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--accent4)">EDUCATION</div>
+        <h2 class="gradient-flow">Academic Timeline</h2>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card card magnetic tilt-card">
+          <div class="year-badge mono">2009 – 2012</div>
+          <h3>Bachelor of Business Management</h3>
+          <p>Acharya's Bangalore B-School, Bangalore University</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card card magnetic tilt-card">
+          <div class="year-badge mono">2006 – 2008</div>
+          <h3>Intermediate (HSEB)</h3>
+          <p>Bhrikuti Higher Secondary School</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card card magnetic tilt-card">
+          <div class="year-badge mono">2006</div>
+          <h3>High School (SLCE)</h3>
+          <p>Holy Land High School</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="experience" class="section-pad reveal-fade">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--accent2)">EXPERIENCE</div>
+        <h2 class="gradient-flow">Work Journey</h2>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card card magnetic tilt-card">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div class="year-badge mono">Apr 2025 – Present</div>
+            <div class="status-badge">● ACTIVE</div>
+          </div>
+          <h3>Sales Executive</h3>
+          <p><strong>Hindprakash Industries Limited</strong></p>
+          <ul>
+            <li>Developing new distributors & dealers.</li>
+            <li>Generating sales from architects, OEMs and contractors.</li>
+            <li>Promoting the brand in Lucknow market through various activities.</li>
+          </ul>
+          <a class="cert-badge" href="#">📄 Certificate</a>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card card magnetic tilt-card">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div class="year-badge mono">Jul 2023 – Mar 2025</div>
+            <div class="status-badge">✓ COMPLETED</div>
+          </div>
+          <h3>Sales Executive</h3>
+          <p><strong>Saraswati Plywood Industries (Ranger Veneer)</strong></p>
+          <ul>
+            <li>Developed new distributors & dealers.</li>
+            <li>Promoted brand in East UP market.</li>
+            <li>Increased sales from existing counters.</li>
+          </ul>
+          <a class="cert-badge" href="#">📄 Certificate</a>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card card magnetic tilt-card">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div class="year-badge mono">Jan 2022 – Jun 2023</div>
+            <div class="status-badge">✓ COMPLETED</div>
+          </div>
+          <h3>Sales Executive</h3>
+          <p><strong>Bajrang Plywood - Lucknow</strong></p>
+          <ul>
+            <li>Generated sales from architects and contractors.</li>
+            <li>Met end users for site conversion into sales.</li>
+            <li>Generated daily operational and sales reports.</li>
+            <li>Observed market trends and competitors.</li>
+          </ul>
+          <a class="cert-badge" href="#">📄 Certificate</a>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card card magnetic tilt-card">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div class="year-badge mono">Sep 2019 – Dec 2021</div>
+            <div class="status-badge">✓ COMPLETED</div>
+          </div>
+          <h3>Sales Representative</h3>
+          <p><strong>Shree Gajanan Furnishing Darbar</strong></p>
+          <ul>
+            <li>Boosted sales through attentive, personalized client service.</li>
+            <li>Promoted special offers and merchandise options.</li>
+            <li>Implemented effective customer service procedures.</li>
+          </ul>
+          <a class="cert-badge" href="#">📄 Certificate</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="services" class="section-pad" style="background:var(--surface)">
+  <div class="container reveal-zoom">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--accent3)">SERVICES</div>
+        <h2 class="gradient-flow">What Ankit Offers</h2>
+      </div>
+      <p>Sales-focused capabilities translated into practical business support.</p>
+    </div>
+    <div class="services-grid stagger-grid">
+      <div class="service-card magnetic tilt-card" style="--d:0">
+        <div class="service-inner">
+          <div class="service-front">
+            <div class="service-icon">🏢</div>
+            <h3>Distributor Development</h3>
+            <p>Building and maintaining dealer networks and channel partnerships.</p>
+            <a href="#contact">Learn More</a>
+          </div>
+          <div class="service-back">
+            <h3>Distributor Development</h3>
+            <p>Field-based outreach, follow-ups, and market expansion support.</p>
+            <p class="mono">Range: On request</p>
+            <a class="book-btn" href="#contact">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card magnetic tilt-card" style="--d:1">
+        <div class="service-inner">
+          <div class="service-front">
+            <div class="service-icon">📣</div>
+            <h3>Brand Promotion</h3>
+            <p>Promoting products in market through activities and customer engagement.</p>
+            <a href="#contact">Learn More</a>
+          </div>
+          <div class="service-back">
+            <h3>Brand Promotion</h3>
+            <p>Focused on visibility, demand generation, and market awareness.</p>
+            <p class="mono">Range: On request</p>
+            <a class="book-btn" href="#contact">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card magnetic tilt-card" style="--d:2">
+        <div class="service-inner">
+          <div class="service-front">
+            <div class="service-icon">🤝</div>
+            <h3>Customer Relationship Support</h3>
+            <p>Improving customer satisfaction and long-term business relationships.</p>
+            <a href="#contact">Learn More</a>
+          </div>
+          <div class="service-back">
+            <h3>Customer Relationship Support</h3>
+            <p>Professional client handling, follow-up support, and retention thinking.</p>
+            <p class="mono">Range: On request</p>
+            <a class="book-btn" href="#contact">Book</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="projects" class="section-pad reveal-rotate">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--accent4)">PROJECTS</div>
+        <h2 class="gradient-flow">Sales Highlights</h2>
+      </div>
+    </div>
+    <div class="projects-grid stagger-grid">
+      <div class="flip-card magnetic tilt-card" style="--d:0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="Sales highlight 1">
+            <div class="pad">
+              <div class="tag-chip mono">Channel Sales</div>
+              <h3>Distributor Expansion</h3>
+              <p>Built relationships with new dealers and distributors.</p>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="pad">
+              <h3>Distributor Expansion</h3>
+              <p>Focused on business growth through market reach and channel development.</p>
+              <p><strong>Impact:</strong> Higher market coverage</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card magnetic tilt-card" style="--d:1">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=900&q=80" alt="Sales highlight 2">
+            <div class="pad">
+              <div class="tag-chip mono">Retail Growth</div>
+              <h3>Existing Counter Sales</h3>
+              <p>Increased business from current counters and customer base.</p>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="pad">
+              <h3>Existing Counter Sales</h3>
+              <p>Worked on repeat business, follow-up, and customer service quality.</p>
+              <p><strong>Impact:</strong> Improved sales consistency</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card magnetic tilt-card" style="--d:2">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80" alt="Sales highlight 3">
+            <div class="pad">
+              <div class="tag-chip mono">Site Conversion</div>
+              <h3>Architect & Contractor Engagement</h3>
+              <p>Converted field opportunities into sales outcomes.</p>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="pad">
+              <h3>Architect & Contractor Engagement</h3>
+              <p>Built pipeline through personal meetings and product awareness.</p>
+              <p><strong>Impact:</strong> Better lead conversion</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="videos" class="section-pad" style="background:var(--surface)">
+  <div class="container reveal-fade">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--accent2)">VIDEOS</div>
+        <h2 class="gradient-flow">Watch Me in Action</h2>
+      </div>
+    </div>
+    <div class="videos-top stagger-grid">
+      <div class="video-card magnetic tilt-card" style="--d:0">
+        <div class="video-frame"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Featured Video 1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div style="padding:18px">Training / Sales Talk</div>
+      </div>
+      <div class="video-card magnetic tilt-card" style="--d:1">
+        <div class="video-frame"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Featured Video 2" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div style="padding:18px">Workshop Recording</div>
+      </div>
+    </div>
+    <div class="videos-bottom stagger-grid" style="margin-top:18px">
+      <div class="video-card magnetic tilt-card" style="--d:0">
+        <div class="video-frame"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div style="padding:18px">Testimonial Clip</div>
+      </div>
+      <div class="video-card magnetic tilt-card" style="--d:1">
+        <div class="video-frame"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video 4" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div style="padding:18px">Training Clip</div>
+      </div>
+      <div class="video-card magnetic tilt-card" style="--d:2">
+        <div class="video-frame"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video 5" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div style="padding:18px">Intro Video</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="certifications" class="section-pad reveal-zoom">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--accent3)">CERTIFICATIONS</div>
+        <h2 class="gradient-flow">Professional Credentials</h2>
+      </div>
+    </div>
+    <div class="cert-grid stagger-grid">
+      <div class="cert-card card magnetic tilt-card" style="--d:0"><div class="service-icon">📘</div><h3>Sales Excellence</h3><p>Issuer: Internal / Corporate</p><p>Year: 2025</p><a class="outline-btn" href="#">📄 View</a></div>
+      <div class="cert-card card magnetic tilt-card" style="--d:1"><div class="service-icon">🎓</div><h3>Customer Service</h3><p>Issuer: Professional Learning</p><p>Year: 2024</p><a class="outline-btn" href="#">📄 View</a></div>
+      <div class="cert-card card magnetic tilt-card" style="--d:2"><div class="service-icon">🧩</div><h3>Communication Skills</h3><p>Issuer: Industry Platform</p><p>Year: 2023</p><a class="outline-btn" href="#">📄 View</a></div>
+      <div class="cert-card card magnetic tilt-card" style="--d:3"><div class="service-icon">📊</div><h3>Reporting & Analysis</h3><p>Issuer: Training Partner</p><p>Year: 2022</p><a class="outline-btn" href="#">📄 View</a></div>
+    </div>
+  </div>
+</section>
+<section id="references" class="section-pad" style="background:var(--surface)">
+  <div class="container reveal-fade">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--accent4)">REFERENCES</div>
+        <h2 class="gradient-flow">Trusted Professional Network</h2>
+      </div>
+    </div>
+    <div class="refs-wrap">
+      <div class="marquee-row track1">
+        <div class="ref-card">👤 Regional Manager | Manufacturing Partner</div>
+        <div class="ref-card">👤 Sales Head | Distribution Network</div>
+        <div class="ref-card">👤 Branch Supervisor | Retail Operations</div>
+        <div class="ref-card">👤 Team Lead | Field Engagement</div>
+        <div class="ref-card">👤 Client Partner | Corporate Sales</div>
+        <div class="ref-card">👤 Regional Manager | Manufacturing Partner</div>
+        <div class="ref-card">👤 Sales Head | Distribution Network</div>
+        <div class="ref-card">👤 Branch Supervisor | Retail Operations</div>
+      </div>
+      <div class="marquee-row track2" style="margin-top:16px">
+        <div class="ref-card">👤 Program Officer | NGO Partner</div>
+        <div class="ref-card">👤 Consultant | Learning Initiative</div>
+        <div class="ref-card">👤 HR Business Partner | Private Firm</div>
+        <div class="ref-card">👤 Training Coordinator | Workshop Team</div>
+        <div class="ref-card">👤 Operations Head | Field Unit</div>
+        <div class="ref-card">👤 Program Officer | NGO Partner</div>
+        <div class="ref-card">👤 Consultant | Learning Initiative</div>
+        <div class="ref-card">👤 HR Business Partner | Private Firm</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="testimonials" class="section-pad reveal-rotate">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--accent2)">TESTIMONIALS</div>
+        <h2 class="gradient-flow">What People Say</h2>
+      </div>
+    </div>
+    <div class="testimonials-grid stagger-grid">
+      <div class="quote-card card magnetic tilt-card" style="--d:0"><div class="quote-mark">“</div><p>Strong field execution, good communication, and reliable follow-up.</p><strong>Sales Manager</strong><div>Manufacturing Partner</div></div>
+      <div class="quote-card card magnetic tilt-card" style="--d:1"><div class="quote-mark">“</div><p>Easy to work with and very focused on customer satisfaction.</p><strong>Branch Head</strong><div>Retail Team</div></div>
+      <div class="quote-card card magnetic tilt-card" style="--d:2"><div class="quote-mark">“</div><p>Professional, consistent, and strong in relationship building.</p><strong>Operations Lead</strong><div>Distribution Channel</div></div>
+    </div>
+  </div>
+</section>
+<section id="achievements" class="section-pad" style="background:var(--surface)">
+  <div class="container reveal-zoom">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--accent3)">ACHIEVEMENTS</div>
+        <h2 class="gradient-flow">Milestones & Recognition</h2>
+      </div>
+    </div>
+    <div class="achievement-grid stagger-grid">
+      <div class="ach-card card magnetic tilt-card" style="--d:0"><div class="ach-icon">🏆</div><div class="count counter" data-target="7">0</div><p>Years in Sales & Marketing</p></div>
+      <div class="ach-card card magnetic tilt-card" style="--d:1"><div class="ach-icon">🤝</div><div class="count counter" data-target="4">0</div><p>Companies Worked</p></div>
+      <div class="ach-card card magnetic tilt-card" style="--d:2"><div class="ach-icon">📍</div><div class="count counter" data-target="3">0</div><p>Core Markets Covered</p></div>
+      <div class="ach-card card magnetic tilt-card" style="--d:3"><div class="ach-icon">📚</div><div class="count counter" data-target="2">0</div><p>Languages Spoken</p></div>
+    </div>
+  </div>
+</section>
+<section id="contact" class="section-pad reveal-fade">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--accent4)">CONTACT</div>
+        <h2 class="gradient-flow">Let's Connect</h2>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-panel glass magnetic tilt-card">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><span class="service-icon" style="margin:0;width:48px;height:48px">☎️</span><h3 style="margin:0">Direct Contact</h3></div>
+        <p>For sales roles, distributor development, brand promotion, or customer handling opportunities, use the quick links below.</p>
+        <div class="contact-actions">
+          <a class="contact-btn magnetic" href="mailto:ankitsoni.1991feb@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path></svg><span style="margin-left:8px">Email</span></a>
+          <a class="contact-btn magnetic" href="tel:+919670950290" aria-label="Calling"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.79.67 2.63a2 2 0 0 1-.45 2.11L8.06 9.94a16 16 0 0 0 6 6l1.48-1.27a2 2 0 0 1 2.11-.45c.84.33 1.73.55 2.63.67A2 2 0 0 1 22 16.92z"></path></svg><span style="margin-left:8px">Call</span></a>
+          <a class="contact-btn magnetic" target="_blank" href="https://wa.me/919670950290" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M19.05 4.94A9.86 9.86 0 0 0 12.01 2C6.5 2 2.02 6.48 2.02 11.99c0 1.76.46 3.48 1.33 5L2 22l5.14-1.34a9.9 9.9 0 0 0 4.86 1.24h.01c5.51 0 9.99-4.48 9.99-10 0-2.67-1.04-5.18-2.95-7.06z" fill="currentColor"></path></svg><span style="margin-left:8px">WhatsApp</span></a>
+          <a class="contact-btn magnetic" target="_blank" href="https://www.linkedin.com/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 11v5"></path><path d="M8 8h.01"></path><path d="M12 16v-3a2 2 0 0 1 4 0v3"></path><path d="M12 11v5"></path><path d="M4 4h16v16H4z"></path></svg><span style="margin-left:8px">LinkedIn</span></a>
+          <a class="cta magnetic" download href="Ankit_SE7_YOE_Resume.pdf_20260610_203030_0000.pdf">Download Resume</a>
+        </div>
+      </div>
+      <form class="contact-form glass magnetic tilt-card">
+        <div class="field"><label>Name</label><input type="text" placeholder="Your name"></div>
+        <div class="field"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="field"><label>Organization</label><input type="text" placeholder="Organization name"></div>
+        <div class="field"><label>Message</label><textarea rows="5" placeholder="Tell me about your role or sales requirement"></textarea></div>
+        <button type="button" class="cta magnetic">Send Inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+<footer>
+  <svg class="footer-wave" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,64 C240,120 420,0 720,34 C980,64 1190,120 1440,58 L1440,100 L0,100 Z" fill="rgba(124,106,247,.18)"></path></svg>
+  <div class="footer-inner">
+    <div class="container footer-grid">
+      <div>
+        <h3>Ankit Soni</h3>
+        <p>Sales Executive portfolio built from the uploaded resume.</p>
+        <div class="socials">
+          <a class="social-circle" href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M8 11v5"></path><path d="M8 8h.01"></path><path d="M12 16v-3a2 2 0 0 1 4 0v3"></path><path d="M12 11v5"></path><path d="M4 4h16v16H4z"></path></svg></a>
+          <a class="social-circle" href="https://instagram.com/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"></rect><circle cx="12" cy="12" r="3.5"></circle><path d="M17.5 6.5h.01"></path></svg></a>
+          <a class="social-circle" href="https://wa.me/919670950290" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7l-4.2 1 1.1-4A8 8 0 1 1 20 12z"></path><path d="M9.5 9.5c.5 2 2 3.5 4 4"></path></svg></a>
+          <a class="social-circle" href="mailto:ankitsoni.1991feb@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path></svg></a>
+          <a class="social-circle" href="https://youtube.com/" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 12s0-4-1-5-5-1-9-1-8 0-9 1-1 5-1 5 0 4 1 5 5 1 9 1 8 0 9-1 1-5 1-5z"></path><path d="M10 9l5 3-5 3z"></path></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="#about">About</a></p>
+        <p><a href="#services">Services</a></p>
+        <p><a href="#projects">Projects</a></p>
+        <p><a href="#contact">Contact</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Lucknow, Uttar Pradesh, India</p>
+        <p><a href="tel:+919670950290">+91-9670950290</a></p>
+        <p><a href="mailto:ankitsoni.1991feb@gmail.com">ankitsoni.1991feb@gmail.com</a></p>
+        <a class="cta magnetic" download href="Ankit_SE7_YOE_Resume.pdf_20260610_203030_0000.pdf">Download Resume</a>
+      </div>
+    </div>
+    <div class="container" style="padding:24px 0 12px;color:var(--muted)">Built with CVLoom</div>
+  </div>
+</footer>
+<div class="floating-actions">
+  <a class="float-btn whatsapp magnetic" href="https://wa.me/919670950290" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M19.05 4.94A9.86 9.86 0 0 0 12.01 2C6.5 2 2.02 6.48 2.02 11.99c0 1.76.46 3.48 1.33 5L2 22l5.14-1.34a9.9 9.9 0 0 0 4.86 1.24h.01c5.51 0 9.99-4.48 9.99-10 0-2.67-1.04-5.18-2.95-7.06Z" fill="currentColor"></path></svg></a>
+  <a class="float-btn call magnetic" href="tel:+919670950290" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.79.67 2.63a2 2 0 0 1-.45 2.11L8.06 9.94a16 16 0 0 0 6 6l1.48-1.27a2 2 0 0 1 2.11-.45c.84.33 1.73.55 2.63.67A2 2 0 0 1 22 16.92z"></path></svg></a>
+  <a class="float-btn email magnetic" href="mailto:ankitsoni.1991feb@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="currentColor"></path><path d="m22 7-10 7L2 7" fill="none" stroke="white" stroke-width="2"></path></svg></a>
+</div>
+<div class="mobile-bar">
+  <a href="https://wa.me/919670950290" target="_blank">WhatsApp</a>
+  <a href="tel:+919670950290">Call</a>
+  <a href="mailto:ankitsoni.1991feb@gmail.com">Email</a>
+</div>
+<div class="lightbox" id="lightbox">
+  <button class="icon-btn close-lightbox" id="closeLightbox">✕</button>
+  <img id="lightboxImg" alt="Preview">
+</div>
+<script>
+const body = document.body;
+const loader = document.getElementById('pageLoader');
+setTimeout(() => {
+  loader.classList.add('hide');
+  body.classList.add('loaded');
+}, 2500);
+const titleText = 'Sales Executive with 7+ Years of Experience';
+document.getElementById('heroTitle').innerHTML = titleText.split('').map((ch, i) => `<span class="letter" style="--i:${i}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+const words = ['Distributor Development', 'Brand Promotion', 'Customer Service', 'Market Growth'];
+const typingEl = document.getElementById('typingText');
+let wi = 0;
+let ci = 0;
+let deleting = false;
+function typeLoop() {
+  const w = words[wi];
+  typingEl.textContent = w.slice(0, ci);
+  if (!deleting && ci < w.length) {
+    ci++;
+    setTimeout(typeLoop, 70);
+  } else if (!deleting) {
+    deleting = true;
+    setTimeout(typeLoop, 1100);
+  } else if (ci > 0) {
+    ci--;
+    setTimeout(typeLoop, 35);
+  } else {
+    deleting = false;
+    wi = (wi + 1) % words.length;
+    setTimeout(typeLoop, 180);
+  }
+}
+typeLoop();
+const cursor = document.getElementById('cursor');
+window.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('.magnetic').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width / 2;
+    const y = e.clientY - r.top - r.height / 2;
+    el.style.transform = `translate(${Math.max(-8, Math.min(8, x * .12))}px,${Math.max(-8, Math.min(8, y * .12))}px)`;
+  });
+  el.addEventListener('mouseleave', () => el.style.transform = 'translate(0,0)');
+});
+document.querySelectorAll('a,button').forEach(btn => {
+  btn.addEventListener('click', e => {
+    const r = btn.getBoundingClientRect();
+    const s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.left = (e.clientX - r.left) + 'px';
+    s.style.top = (e.clientY - r.top) + 'px';
+    s.style.width = s.style.height = Math.max(r.width, r.height) + 'px';
+    btn.appendChild(s);
+    setTimeout(() => s.remove(), 700);
+  });
+});
+const progressBar = document.getElementById('progressBar');
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  progressBar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  navbar.classList.toggle('scrolled', window.scrollY > 80);
+  document.querySelectorAll('.parallax-layer').forEach(el => {
+    const d = parseFloat(el.dataset.depth || 0.3);
+    el.style.transform = `translateY(${window.scrollY * d * 0.12}px)`;
+  });
+});
+const themeToggle = document.getElementById('themeToggle');
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.body.setAttribute('data-theme', t);
+  themeToggle.textContent = t === 'dark' ? '☀️' : '🌙';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#14122a' : '#fdfcff');
+  localStorage.setItem('guide-theme', t);
+}
+setTheme(localStorage.getItem('guide-theme') || 'dark');
+themeToggle.addEventListener('click', () => setTheme(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('open'));
+document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open')));
+const flipCard = document.getElementById('flipCard');
+if (flipCard) {
+  flipCard.addEventListener('click', () => flipCard.classList.toggle('flipped'));
+}
+const portraits = [...document.querySelectorAll('.portrait-slide')];
+let pIndex = 0;
+setInterval(() => {
+  portraits.forEach((img, i) => img.classList.toggle('active', i === pIndex));
+  pIndex = (pIndex + 1) % portraits.length;
+}, 3500);
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    entry.target.classList.toggle('in', entry.isIntersecting);
+    entry.target.classList.toggle('out', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.counter').forEach(el => {
+        if (el.dataset.done) return;
+        el.dataset.done = '1';
+        const t = +el.dataset.target;
+        const start = performance.now();
+        function tick(now) {
+          const pr = Math.min((now - start) / 1200, 1);
+          const ease = 1 - Math.pow(1 - pr, 3);
+          el.textContent = Math.floor(t * ease) + (t >= 7 ? '+' : '');
+          if (pr < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+      entry.target.querySelectorAll('.skill-fill').forEach(bar => bar.style.width = bar.dataset.width);
+    }
+  });
+}, { threshold: .18 });
+document.querySelectorAll('.reveal-fade,.reveal-zoom,.reveal-rotate,.slide-left,.slide-right,.timeline-item,.stagger-grid').forEach(el => observer.observe(el));
+function tilt(el, e) {
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const y = (e.clientY - r.top) / r.height;
+  const rx = (.5 - y) * 10;
+  const ry = (x - .5) * 10;
+  el.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+}
+document.querySelectorAll('.tilt-card').forEach(el => {
+  el.addEventListener('mousemove', e => tilt(el, e));
+  el.addEventListener('mouseleave', () => el.style.transform = 'rotateX(0) rotateY(0)');
+});
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resize() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+function initParticles() {
+  particles = [...Array(25)].map(() => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2.8 + 1,
+    vx: (Math.random() - .5) * .35,
+    vy: (Math.random() - .5) * .35,
+    c: Math.random() > .5 ? '#a78bfa' : '#34d399'
+  }));
+}
+function drawGlow(x, y, r, c, a) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
+  g.addColorStop(0, c);
+  g.addColorStop(1, 'transparent');
+  ctx.fillStyle = g;
+  ctx.globalAlpha = a;
+  ctx.beginPath();
+  ctx.arc(x, y, r * 5, 0, Math.PI * 2);
+  ctx.fill();
+}
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+    drawGlow(p.x, p.y, p.r, p.c, .18);
+    ctx.beginPath();
+    ctx.fillStyle = p.c;
+    ctx.globalAlpha = .85;
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+    if (i < 8) {
+      ctx.strokeStyle = 'rgba(167,139,250,.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 10, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  });
+  requestAnimationFrame(animate);
+}
+resize();
+initParticles();
+animate();
+window.addEventListener('resize', () => {
+  resize();
+  initParticles();
+});
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+document.querySelectorAll('.lightbox-trigger').forEach(btn => btn.addEventListener('click', () => {
+  lightboxImg.src = btn.dataset.img;
+  lightbox.classList.add('open');
+}));
+document.getElementById('closeLightbox').addEventListener('click', () => lightbox.classList.remove('open'));
+lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+</script>
+</body>
+</html>
